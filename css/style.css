@@ -117,8 +117,10 @@ footer { padding: 20px 0 40px; border-top: 1px solid var(--line); color: var(--m
   .intro { flex-direction: column-reverse; align-items: flex-start; gap: 24px; padding: 16px 0 44px; }
   .photo { width: 132px; height: 132px; }
   canvas { height: 280px; }
-  .top, .top nav { gap: 18px; }
+  .top, .top nav { gap: 14px; }
+  #theme { padding: 8px 10px; }
   .entry { grid-template-columns: 1fr; gap: 16px; }
   .dated > div { grid-template-columns: 1fr; gap: 2px; }
 }
+@media (max-width: 360px) { .top { font-size: 0.9375rem; } .top, .top nav { gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
