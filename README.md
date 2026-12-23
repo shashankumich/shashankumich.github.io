@@ -4,7 +4,7 @@ My personal site. Plain HTML, CSS and JavaScript with no build step: edit, push,
 
 - `index.html`: all the text. To add a paper, copy an existing entry.
 - `css/style.css`: colors are the variables at the top, for light and dark.
-- `js/estimator.js`: the extended Kalman filter behind the radar demo.
+- `js/estimator.js`: the extended Kalman filter and simulated aircraft behind the radar demo.
 - `js/main.js`: the demo's drawing and controls, and the theme button.
 
 ```bash

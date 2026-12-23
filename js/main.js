@@ -22,7 +22,7 @@
 
   var DT = 1 / 60;             // simulation step, s
   var SCAN = 3;                // one radar return every 3 steps (20 Hz)
-  var Q = 20000;               // acceleration PSD, tuned in test/estimator.test.js
+  var Q = 12000;               // acceleration PSD at a cruise speed of 144 px/s, see test/estimator.test.js
   var TRAIL = 3;               // seconds of history drawn and averaged
 
   var world, ekf, colors, W, H;
@@ -52,14 +52,14 @@
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     world = new Estimator.World({ width: W, height: H });
-    ekf = new Estimator.RadarEKF({ station: world.station, q: Q, sigmaR: 1, sigmaB: 1 });
+    ekf = new Estimator.RadarEKF({ station: world.station, q: Q * Math.pow(world.cruise / 144, 2), sigmaR: 1, sigmaB: 1 });
     setNoise();
     returns = []; trail = []; steps = 0; lastSeen = 0; trackStart = 0;
     for (var i = 0; i < 60 * TRAIL; i++) step();   // never open on an empty plot
   }
 
   function step() {
-    world.step(DT, pointer || world.autopilot(world.t));
+    world.step(DT, pointer);
     ekf.predict(DT);
     var used = steps % SCAN === 0 && !cut;
     if (used) {

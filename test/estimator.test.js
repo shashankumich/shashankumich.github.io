@@ -6,17 +6,17 @@ function mulberry32(a) {
   return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
     t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 }
-const Q = 20000, DT = 1 / 60;
+const Q = 12000, DT = 1 / 60;
 
 function run({ seed = 1, noise = 2.5, seconds = 60, width = 780, height = 340, steer = null, cut = null }) {
   const rng = mulberry32(seed);
   const w = new World({ width, height, rng });
-  const f = new RadarEKF({ station: w.station, q: Q, sigmaR: 3 * noise, sigmaB: 0.012 * noise });
+  const f = new RadarEKF({ station: w.station, q: Q * (w.cruise / 144) ** 2, sigmaR: 3 * noise, sigmaB: 0.012 * noise });
   let mz = 0, me = 0, n = 0, inside = 0, last = 0;
   const trace = [];
   for (let k = 0; k < seconds * 60; k++) {
     const t = k * DT;
-    w.step(DT, steer ? steer(t, w) : w.autopilot(w.t));
+    w.step(DT, steer ? steer(t, w) : null);
     f.predict(DT);
     const blocked = cut && t >= cut[0] && t < cut[1];
     if (k % 3 === 0 && !blocked) {
@@ -57,6 +57,25 @@ test("uncertainty grows while the radar is cut and recovers after", () => {
   assert.ok(at(cut, 11.9).major > 5 * at(base, 11.9).major);
   assert.ok(Math.abs(at(cut, 14).major / at(base, 14).major - 1) < 0.05);
 });
+const still = (t, w) => ({ x: w.width * 0.7, y: w.height * 0.4 });
+const scribble = (t, w) => ({ x: w.width * (0.5 + 0.48 * Math.sin(1.3 * t)), y: w.height * (0.5 + 0.48 * Math.sin(3.1 * t)) });
+for (const [width, height] of [[780, 340], [339, 280]]) for (const [name, steer] of [["autopilot", () => null], ["still cursor", still], ["jumpy cursor", hop], ["scribbling", scribble]]) {
+  test(`flies like an aircraft: ${name}, ${width}x${height}`, () => {
+    const w = new World({ width, height, rng: mulberry32(5) });
+    let slowest = Infinity, tightest = Infinity, outside = 0;
+    for (let k = 0; k < 120 * 60; k++) {
+      const p = { ...w.p }, h = w.heading;
+      w.step(DT, steer(k * DT, w));
+      const d = Math.hypot(w.p.x - p.x, w.p.y - p.y), dh = Math.abs(Math.atan2(Math.sin(w.heading - h), Math.cos(w.heading - h)));
+      slowest = Math.min(slowest, d / DT);
+      if (dh > 1e-9) tightest = Math.min(tightest, d / dh);
+      if (w.p.x < 0 || w.p.x > width || w.p.y < 0 || w.p.y > height) outside++;
+    }
+    assert.ok(slowest > 0.99 * w.cruise, "never stops or crawls");
+    assert.ok(tightest > 0.99 * w.minRadius, "never turns too tightly");
+    assert.ok(outside < 0.02 * 120 * 60, `outside the plot for ${outside} steps`);
+  });
+}
 test("covariance stays finite and positive over ten minutes", () => {
   const { trace } = run({ seconds: 600, steer: hop });
   assert.ok(trace.every(s => Number.isFinite(s.major) && s.major > 0));
