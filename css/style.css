@@ -86,16 +86,14 @@ input[type="range"] { width: 120px; accent-color: var(--magenta); }
 
 #news, #papers, #experience, #projects { padding-bottom: 56px; scroll-margin-top: 24px; }
 #news > h2, #papers > h2, #experience > h2, #projects > h2 { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-#papers > .sub { margin-top: 48px; }
 .dated { margin: 0; padding-top: 20px; display: grid; gap: 14px; }
 #experience .dated, #projects .dated { gap: 24px; }
 .dated > div { display: grid; grid-template-columns: 160px 1fr; gap: 28px; }
 .dated dt { color: var(--muted); font-variant-numeric: tabular-nums; }
 .dated dd { margin: 0; display: grid; gap: 4px; }
-.papers { list-style: none; margin: 0; padding: 20px 0 0; display: grid; gap: 22px; }
-.papers h4 { margin: 0; font: 600 1.125rem/1.4 var(--text); text-wrap: balance; }
 .entry { display: grid; grid-template-columns: 160px 1fr; gap: 28px; padding-top: 28px; }
 .entry > div { display: grid; gap: 8px; min-width: 0; }
+.plain > div { grid-column: 2; }
 .entry h3 a { text-decoration: none; }
 .entry h3 a:hover { text-decoration: underline; }
 .authors { color: var(--muted); }
@@ -120,6 +118,7 @@ footer { padding: 20px 0 40px; border-top: 1px solid var(--line); color: var(--m
   .top, .top nav { gap: 14px; }
   #theme { padding: 8px 10px; }
   .entry { grid-template-columns: 1fr; gap: 16px; }
+  .plain > div { grid-column: 1; }
   .dated > div { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (max-width: 360px) { .top { font-size: 0.9375rem; } .top, .top nav { gap: 10px; } }
