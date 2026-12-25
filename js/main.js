@@ -463,6 +463,12 @@
     if (mode === "compare") { drawSpread(); drawChart(); }
     draw();
   }
+  // The video starts from its own button or from the link under the photo
+  var film = el("film"), filmStart = el("film-start");
+  [filmStart, document.querySelector(".watch")].forEach(function (b) { b.addEventListener("click", function () { film.play().catch(function () {}); }); });
+  film.controls = false;                                             // one clear button until it has started
+  film.addEventListener("play", function () { filmStart.hidden = true; film.controls = true; });
+
   themeBtn.addEventListener("click", function () {
     root.dataset.theme = isDark() ? "light" : "dark";
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}

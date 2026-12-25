@@ -44,6 +44,7 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--magenta); outline-offset: 3px; border-radius: 2px; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 12px; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }          /* the video in words, for screen readers */
 
 h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.25; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 2.75rem); letter-spacing: -0.02em; }
@@ -51,7 +52,7 @@ h2 { font-size: 1.375rem; letter-spacing: -0.01em; }
 h3 { font-size: 1.0625rem; line-height: 1.4; }
 p { margin: 0; }
 
-.top { display: flex; justify-content: flex-end; align-items: center; gap: 14px; padding: 16px 0; }
+.top { display: flex; justify-content: flex-end; align-items: center; gap: 14px; padding: 10px 0; }
 .top nav { display: flex; gap: 4px; }
 .top a { padding: 8px 10px; color: var(--ink); text-decoration: none; }
 .top a:hover { text-decoration: underline; }
@@ -67,13 +68,23 @@ button:hover { border-color: var(--ink); }
 #radar[data-cut="true"] { border-color: var(--magenta); color: var(--magenta); }
 .play { min-width: 5em; }
 
-.intro { display: grid; grid-template-columns: 1fr 168px; gap: 16px 48px; padding: 12px 0 40px; }
+.intro { display: grid; grid-template-columns: 1fr 168px; gap: 10px 48px; padding: 2px 0 26px; }
 .role { margin-top: 6px; font-size: 1.25rem; line-height: 1.4; color: var(--muted); }
 .bio { display: grid; gap: 14px; max-width: 62ch; }
-.photo { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 168px; height: 168px; border-radius: 50%; object-fit: cover; }
+.side { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: grid; justify-items: center; gap: 14px; }
+.photo { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; }
+.watch { display: flex; align-items: center; gap: 9px; padding: 7px 13px; border: 1px solid var(--control); border-radius: 4px; color: var(--ink); font-size: 1rem; line-height: 1.4; white-space: nowrap; text-decoration: none; }
+.watch:hover { border-color: var(--ink); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.areas { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.areas li:not(:last-child)::after { content: "\00b7"; padding: 0 0.45em; }
 
-.demo { display: grid; gap: 16px; padding-bottom: 64px; }
+.demo, #video { display: grid; gap: 16px; padding-bottom: 64px; }
+.film { position: relative; }
+.film video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #0b1319; }
+#film-start { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; display: flex; align-items: center; gap: 10px; padding: 13px 22px; border: 0; background: #e6edf0; color: #0b1319; font-weight: 600; }
+#film-start:hover { background: #fff; }
+#film-start[hidden] { display: none; }
 .demo > p { max-width: 66ch; }
 .demo > .wide { max-width: none; }
 .demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
@@ -173,11 +184,13 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 
 @media (max-width: 640px) {
   body { padding: 0 18px; font-size: 1.0625rem; }
-  .intro { grid-template-columns: 1fr 96px; gap: 20px; padding: 8px 0 36px; }
+  .intro { grid-template-columns: 1fr 122px; gap: 16px 10px; padding: 4px 0 32px; }
   .who { align-self: center; }
   .role { font-size: 1.125rem; }
   .bio { grid-column: span 2; }
-  .photo { grid-row: 1; width: 96px; height: 96px; }
+  .side { grid-row: 1; gap: 8px; }
+  .photo { width: 96px; height: 96px; }
+  .watch { gap: 6px; padding: 4px 0; border: 0; color: var(--blue); font-size: 0.9375rem; }
   canvas { height: 280px; }
   .top { justify-content: space-between; gap: 4px; }
   .top nav { gap: 0; margin-left: -8px; }
@@ -200,7 +213,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 @media (max-width: 360px) { .top { font-size: 0.9375rem; } .top a { padding: 8px 6px; } }
 @media print {
   :root, :root[data-theme] { --bg: #fff; }
-  .top, .skip, .demo { display: none !important; }
+  .top, .skip, .demo, #video, .unseen, .watch { display: none !important; }
   body { max-width: none; padding: 0; font-size: 11pt; }
   .entry { grid-template-columns: 150px 1fr; padding: 14px 0; }
   .fig { width: 150px; height: 112px; }

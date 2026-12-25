@@ -7,6 +7,7 @@ My personal site. Plain HTML, CSS and JavaScript with no build step: edit, push,
 - `js/estimator.js`: the extended Kalman filter and simulated aircraft behind "Fly it yourself".
 - `js/main.js`: the demo's drawing and controls, and the theme button.
 - `data/flights.json`: recorded flights for "Compare filters" (positions only).
+- `video/research.mp4`, `images/video.jpg`: the 30-second video and its cover.
 - `images/preview.png`: the picture shown when the link is shared.
 
 ```bash

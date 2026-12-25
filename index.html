@@ -67,8 +67,18 @@
       <h1>Shashank Verma</h1>
       <p class="role">Flight controls engineer at <a href="https://www.odysaviation.com/">Odys Aviation</a></p>
     </div>
-    <img class="photo" src="images/photo.jpg" width="168" height="168" alt="Shashank Verma">
+    <div class="side">
+      <img class="photo" src="images/photo.jpg" width="168" height="168" alt="Shashank Verma">
+      <a class="watch" href="#video"><svg viewBox="0 0 12 14" width="11" height="13" aria-hidden="true"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg>30-second video</a>
+    </div>
     <div class="bio">
+      <ul class="areas">
+        <li>Flight control</li><li>Estimation</li><li>System identification</li><li>Target tracking</li><li>Fault detection, isolation and recovery (FDIR)</li>
+      </ul>
+      <p>
+        <strong>TL;DR:</strong> I work on guidance, navigation and control (GNC) for autonomous systems, from
+        theory to flight test.
+      </p>
       <p>
         I own the flight control law for a hybrid-electric uncrewed aircraft that takes off and lands
         vertically, and took it from concept to flight test. I also own system identification and
@@ -76,9 +86,9 @@
       </p>
       <p>
         My PhD at the <a href="https://umich.edu/">University of Michigan</a>, advised by Dennis S. Bernstein,
-        was on finding rates of change in noisy sensor data in real time, then using them to track targets,
-        detect faulty sensors, and improve control. I still work on trajectory prediction with his group and
-        collaborators at the University of Virginia, as independent research outside my role at Odys.
+        was on finding rates of change in noisy sensor data in real time. I still work on trajectory
+        prediction with his group and collaborators at the University of Virginia, as independent research
+        outside my role at Odys.
       </p>
       <p class="links">
         <a href="https://www.linkedin.com/in/shashankverma28/">Contact me on LinkedIn</a>
@@ -184,6 +194,22 @@
       over the last three seconds on screen. The aircraft flies at 30 m/s, shown about seven times faster
       than real time. This is a textbook extended Kalman filter with a constant-velocity model, running
       in your browser.
+    </p>
+  </section>
+
+  <section id="video" aria-labelledby="video-title">
+    <h2 id="video-title">My research in 30 seconds</h2>
+    <div class="film">
+      <video id="film" src="video/research.mp4" poster="images/video.jpg" width="1920" height="1080" controls muted playsinline preload="none" aria-describedby="video-text"></video>
+      <button id="film-start" class="needs-js" type="button"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg>Play</button>
+    </div>
+    <p class="note">No sound. It uses the demo's simulated flights. The failed sensor is an illustration.</p>
+    <p class="unseen" id="video-text">
+      A radar tells you where an aircraft is, roughly. To track it you also need its speed, but subtracting the
+      readings gives mostly noise: 240 m/s of error for an aircraft at 30 m/s. My method learns the noise as it
+      goes and recovers the speed, with 8 m/s of error. It has four uses: follow a target that keeps turning,
+      predict where it goes next, find the sensor that failed, and keep control when sensors are noisy. In
+      simulated braking, all 100 runs stopped in time, against 64 the usual way.
     </p>
   </section>
 
@@ -379,7 +405,7 @@
   <section id="experience">
     <h2>Experience and education</h2>
     <dl class="dated">
-      <div><dt>2025 – now</dt><dd><h3>Flight Controls Engineer, Odys Aviation</h3><p>Took the flight control law from concept through simulation to flight test. Led system identification from flight-test data, designed the airspeed estimator used in hover and at low speed, and lead the development of a wind estimator.</p></dd></div>
+      <div><dt>2025 – now</dt><dd><h3>Flight Controls Engineer, Odys Aviation</h3><p>Took the flight control law from concept through simulation to flight test. Led system identification from flight-test data, designed the airspeed estimator used in hover and at low speed, and lead the development of a wind estimator.</p><p class="note">The aircraft, Laila: <a href="https://www.linkedin.com/posts/odys-aviation_disasterresponse-emergencymanagement-groundpower-activity-7529242043114541056-izbo">photo on the runway</a>, <a href="https://www.linkedin.com/posts/odys-aviation_defensetech-counteruas-airspacesecurity-activity-7500236115606552578-u9ha">video in flight</a>, and <a href="https://www.odysaviation.com/laila">Odys's page about it</a>.</p></dd></div>
       <div><dt>2020 – 2025</dt><dd><h3>PhD, Aerospace Engineering, University of Michigan</h3><p>Adaptive Estimation and Control Group, advised by Dennis S. Bernstein. Research supported by the National Science Foundation and Ford Motor Company. Also earned an M.S.E. in Robotics (2024) and taught in four graduate courses, with a 4.95 out of 5 student rating.</p></dd></div>
       <div><dt>2018</dt><dd><h3>GNC Engineer Intern, Indian Space Research Organisation</h3><p>Built an extended Kalman filter for satellite state estimation.</p></dd></div>
       <div><dt>2015 – 2020</dt><dd><h3>B.Tech. and M.Tech., Aerospace Engineering, IIT Bombay</h3><p>Minor in Electrical Engineering.</p></dd></div>

@@ -44,7 +44,11 @@ test("papers are listed newest first, and all of them are in the BibTeX file", (
 
 test("links within the page lead somewhere", () => {
   for (const [, id] of page.matchAll(/href="#([^"]+)"/g)) assert.ok(page.includes(`id="${id}"`), id);
-  for (const [, file] of page.matchAll(/(?:href|src)="((?!https?:|#|data:)[^"]+)"/g)) assert.ok(fs.existsSync(path.join(__dirname, "..", file)), file);
+  for (const [, file] of page.matchAll(/(?:href|src|poster)="((?!https?:|#|data:)[^"]+)"/g)) assert.ok(fs.existsSync(path.join(__dirname, "..", file)), file);
+});
+
+test("the video is small enough to load on a phone", () => {
+  assert.ok(fs.statSync(path.join(__dirname, "../video/research.mp4")).size < 4e6);
 });
 
 test("no email address or phone number on the page", () => {
