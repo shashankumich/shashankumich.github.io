@@ -3,15 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shashank Verma</title>
+<title>Shashank Verma, flight controls engineer</title>
 <meta name="description" content="Shashank Verma is a flight controls engineer at Odys Aviation working on flight control and estimation. PhD in Aerospace Engineering, University of Michigan.">
-<meta property="og:title" content="Shashank Verma">
+<meta property="og:title" content="Shashank Verma, flight controls engineer">
 <meta property="og:description" content="Flight controls engineer at Odys Aviation. PhD in Aerospace Engineering, University of Michigan.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shashankumich.github.io/">
+<meta property="og:image" content="https://shashankumich.github.io/images/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An aircraft tracked by a noisy radar, with the paths two filters estimate.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://shashankumich.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='14' ry='8' transform='rotate(-35 16 16)' fill='none' stroke='%23a3216b' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23a3216b'/%3E%3C/svg%3E">
 <script>
+  document.documentElement.classList.add("js");
   // Apply a saved theme before first paint. With nothing saved, CSS follows the system.
   try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -19,6 +25,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Shashank Verma",
+  "url": "https://shashankumich.github.io/",
+  "image": "https://shashankumich.github.io/images/photo.jpg",
+  "jobTitle": "Flight Controls Engineer",
+  "worksFor": { "@type": "Organization", "name": "Odys Aviation", "url": "https://www.odysaviation.com/" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "University of Michigan" },
+    { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Bombay" }
+  ],
+  "sameAs": [
+    "https://scholar.google.com/citations?user=UlSNGKoAAAAJ",
+    "https://www.linkedin.com/in/shashankverma28/",
+    "https://github.com/shashankumich",
+    "https://orcid.org/0000-0001-7673-4738"
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,62 +57,311 @@
     <a href="#projects">Projects</a>
     <a href="cv.pdf">CV</a>
   </nav>
-  <button id="theme" type="button" aria-label="Switch between light and dark theme">Dark</button>
+  <button id="theme" class="needs-js" type="button" aria-label="Switch between light and dark theme">Dark</button>
 </header>
 
 <main id="main">
 
   <section class="intro">
-    <div>
+    <div class="who">
       <h1>Shashank Verma</h1>
+      <p class="role">Flight controls engineer at <a href="https://www.odysaviation.com/">Odys Aviation</a></p>
+    </div>
+    <img class="photo" src="images/photo.jpg" width="168" height="168" alt="Shashank Verma">
+    <div class="bio">
       <p>
-        I'm a flight controls engineer at <a href="https://www.odysaviation.com/">Odys Aviation</a>, which
-        builds hybrid-electric aircraft that take off and land vertically. I work on flight control laws,
-        system identification, and airspeed and wind estimation.
+        I own the flight control law for a hybrid-electric uncrewed aircraft that takes off and lands
+        vertically, and took it from concept to flight test. I also work on system identification, and on
+        estimating airspeed and wind.
       </p>
       <p>
-        I did my PhD in Aerospace Engineering at the <a href="https://umich.edu/">University of Michigan</a>,
-        advised by Dennis S. Bernstein. My research was on differentiating noisy sensor data in real time,
-        with little prior knowledge of the signal or the noise, and using the result for target tracking,
-        sensor-fault detection, and control. I still work on trajectory prediction with his group and
+        My PhD at the <a href="https://umich.edu/">University of Michigan</a>, advised by Dennis S. Bernstein,
+        was on finding rates of change in noisy sensor data in real time, then using them to track targets,
+        detect faulty sensors, and improve control. I still work on trajectory prediction with his group and
         collaborators at the University of Virginia, as independent research outside my role at Odys.
       </p>
       <p class="links">
+        <a href="https://www.linkedin.com/in/shashankverma28/">Contact me on LinkedIn</a>
         <a href="https://scholar.google.com/citations?user=UlSNGKoAAAAJ">Google Scholar</a>
-        <a href="https://www.linkedin.com/in/shashankverma28/">LinkedIn</a>
         <a href="https://github.com/shashankumich">GitHub</a>
         <a href="https://orcid.org/0000-0001-7673-4738">ORCID</a>
       </p>
     </div>
-    <img class="photo" src="images/photo.jpg" width="200" height="200" alt="Shashank Verma">
   </section>
 
-  <section class="demo" aria-labelledby="demo-title">
-    <h2 id="demo-title">Track a target through noise</h2>
-    <p>
+  <section class="demo" id="demo" aria-labelledby="demo-title">
+    <div class="demo-head">
+      <h2 id="demo-title">Track a target through noise</h2>
+      <div class="modes needs-js" role="group" aria-label="Demo mode">
+        <button type="button" data-set="compare" aria-pressed="true">Compare filters</button>
+        <button type="button" data-set="fly" aria-pressed="false">Fly it yourself</button>
+      </div>
+    </div>
+    <p class="wide" data-mode="compare">
+      Two filters track the same aircraft from the same noisy radar: a standard Kalman filter, and the
+      invariant filter from <a href="#invariant">my ACC 2025 paper</a>, which also estimates how the path bends.
+    </p>
+    <p data-mode="fly" hidden>
       A radar in the corner measures the aircraft's range and bearing, badly. A Kalman filter
       works out where it really is. <span class="hover-only">Move your cursor to lead the aircraft.</span><span class="touch-only">Drag across the plot to lead the aircraft.</span>
       Like a real one, it can't stop or turn sharply. Then cut the radar and watch the filter lose confidence.
     </p>
-    <div class="plot">
-      <canvas id="plot" role="img" aria-label="Animated plot: an aircraft's true path, scattered noisy radar returns around it, and a smoother filter estimate with an uncertainty ellipse."></canvas>
+    <noscript><p class="note">The interactive plot needs JavaScript.</p></noscript>
+    <div class="plot needs-js">
+      <canvas id="plot" role="img" aria-label="Animated plot: an aircraft's true path, the noisy radar returns around it, and the path each filter estimates."></canvas>
     </div>
-    <div class="panel">
+
+    <div class="controls needs-js" data-mode="compare">
+      <label>Flight <select id="flight"></select></label>
+      <label>Radar noise <select id="level"></select></label>
+      <button class="play" type="button">Pause</button>
+    </div>
+    <div class="outcome needs-js" data-mode="compare">
+      <figure>
+        <canvas id="spread" role="img" aria-label="Scatter plot of each filter's position error, with the aircraft at the center. A smaller cloud means a more accurate filter."></canvas>
+        <figcaption>Error seen from the aircraft. Rings are the averages.</figcaption>
+      </figure>
+      <div class="score">
+        <p>Average error over the flight, lower is better</p>
+        <dl class="readout">
+          <div><dt><i class="key radar"></i>Radar alone</dt><dd id="avg-radar">–</dd></div>
+          <div><dt><i class="key standard"></i>Standard filter</dt><dd id="avg-standard">–</dd></div>
+          <div><dt><i class="key invariant"></i>Invariant filter</dt><dd id="avg-invariant">–</dd></div>
+        </dl>
+        <p id="verdict" aria-live="polite"></p>
+      </div>
+      <div class="timeline">
+        <p>Error during the flight</p>
+        <div>
+          <canvas id="errors" aria-hidden="true"></canvas>
+          <input id="scrub" type="range" min="0" max="30" step="0.04" value="0" aria-label="Time in the flight">
+        </div>
+      </div>
+    </div>
+    <p data-mode="compare">
+      On all nine flights, the invariant filter's average error is <span id="claim">23 to 47%</span> lower.
+    </p>
+    <p class="note needs-js" data-mode="compare">
+      The dashed line is the true path. The flights are simulated, and this page plays back a recording
+      about seven times faster than real time. If you'd like to know more about the invariant filter,
+      <a href="https://www.linkedin.com/in/shashankverma28/">get in touch</a>.
+    </p>
+    <details class="needs-js" data-mode="compare">
+      <summary>All nine flights, and how they were run</summary>
+      <div class="scroll">
+        <table id="results">
+          <caption>Average (RMS) position error, in meters</caption>
+          <thead><tr><th scope="col">Flight</th><th scope="col">Noise</th><th scope="col">Radar</th><th scope="col">Standard</th><th scope="col">Invariant</th><th scope="col">Lower by</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p>
+        The aircraft flies at a steady 30 m/s and banks up to 45°. The radar reports range and bearing about
+        14 times a second. Its random errors have a standard deviation of 4.5 m and 0.7° at low noise,
+        11 m and 1.7° at medium, and 23 m and 3.4° at high. Its rings on the plot are 150 m apart.
+      </p>
+      <p>
+        The standard filter is an extended Kalman filter with a constant-velocity model, its process noise
+        set from the aircraft's hardest turn, a common textbook rule. The invariant filter is a 2D version
+        of the one in the paper, with its settings chosen on these flights.
+        Each result is one run of about three and a half minutes, after 72 seconds for both filters to settle.
+      </p>
+    </details>
+
+    <div class="panel needs-js" data-mode="fly" hidden>
       <div class="controls">
         <button id="radar" type="button">Cut radar</button>
-        <button id="play" type="button">Pause</button>
+        <button class="play" type="button">Pause</button>
         <label for="noise">Radar noise <input id="noise" type="range" min="1" max="5" step="0.5" value="2.5"></label>
       </div>
       <dl class="readout">
-        <div><dt><i class="key returns"></i>Radar error</dt><dd id="err-radar">–</dd></div>
-        <div><dt><i class="key estimate"></i>Filter error</dt><dd id="err-filter">–</dd></div>
+        <div><dt><i class="key radar"></i>Radar error</dt><dd id="err-radar">–</dd></div>
+        <div><dt><i class="key standard"></i>Filter error</dt><dd id="err-filter">–</dd></div>
       </dl>
     </div>
-    <p class="note">
+    <p class="note" data-mode="fly" hidden>
       The dashed line is the true path. The ellipse is the filter's own 2σ uncertainty. Errors are RMS
-      over the last three seconds. This is a textbook extended Kalman filter with a constant-velocity
-      model, running in your browser.
+      over the last three seconds on screen. The aircraft flies at 30 m/s, shown about seven times faster
+      than real time. This is a textbook extended Kalman filter with a constant-velocity model, running
+      in your browser.
     </p>
+  </section>
+
+  <section id="papers">
+    <div class="bar">
+      <h2>Papers</h2>
+      <a href="papers.bib" download>BibTeX for all papers</a>
+    </div>
+    <div class="lead">
+      <p>
+        Most of these come back to one question: how fast is something changing, when all you have is
+        noisy readings? Subtracting one reading from the next magnifies the noise. The earlier papers
+        build a method that adapts to the noise as data arrives. The later ones use it to track and
+        predict moving targets, find failed sensors, and improve control.
+      </p>
+      <p class="note">In the sketches, magenta marks what each paper adds.</p>
+    </div>
+
+    <!-- Newest first. To add one, copy an <article>. Each has a headline, a sketch, why it matters, the evidence, and the citation. Add it to papers.bib too. -->
+    <article class="entry" id="bishop">
+      <div class="head">
+        <h3>Predict a maneuvering aircraft's path with the Bishop frame</h3>
+      </div>
+      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><path class="ink" d="M21.4 100.0 L23.6 101.1 L25.9 102.0 L28.3 102.7 L30.7 103.3 L33.1 103.7 L35.6 103.9 L38.0 104.0 L40.5 103.9 L43.0 103.6 L45.4 103.1 L47.8 102.5 L50.1 101.7 L52.4 100.8 L54.6 99.7 L56.8 98.4 L58.8 97.0 L60.7 95.5 L62.5 93.8 L64.2 92.0 L65.8 90.1 L67.3 88.1 L68.7 86.1 L70.1 84.1 L71.6 82.0 L73.0 80.0 L74.5 78.0 L75.9 76.0 L77.4 74.0 L78.8 72.0 L80.3 70.0 L81.7 68.0 L83.2 66.0 L84.6 64.0 L86.1 62.0 L87.5 60.0 L89.0 58.0 L90.4 55.9 L91.8 53.9 L93.3 51.9 L94.8 49.9 L96.3 48.0 L98.0 46.2 L99.8 44.5 L101.8 43.0 L103.8 41.6 L105.9 40.3 L108.1 39.2 L110.4 38.3 L112.8 37.5 L115.2 36.9 L117.6 36.4 L120.0 36.1 L122.5 36.0 L125.0 36.1 L127.5 36.3 L129.9 36.7 L132.3 37.3 L134.7 38.0 L137.0 38.9 L138.6 39.7"/><path class="hot" d="M29.4 103.0 L34.3 83.6 M29.8 87.7 L34.3 83.6 L36.4 89.3"/><path class="hot" d="M55.2 99.4 L45.4 81.9 M44.9 87.9 L45.4 81.9 L50.8 84.6"/><path class="hot" d="M73.0 80.0 L56.8 68.3 M58.9 74.0 L56.8 68.3 L62.9 68.5"/><path class="hot" d="M87.5 60.0 L71.3 48.3 M73.4 54.0 L71.3 48.3 L77.3 48.4"/><path class="hot" d="M105.4 40.6 L95.3 23.3 M94.9 29.4 L95.3 23.3 L100.8 26.0"/><path class="hot" d="M131.1 37.0 L135.6 17.5 M131.2 21.6 L135.6 17.5 L137.8 23.1"/></svg>
+      <div class="about">
+        <p>The Bishop frame describes a curved path and, unlike the better-known Frenet-Serret frame, stays defined where the path runs straight. Joint work with collaborators at the University of Virginia.</p>
+        <div class="cite">
+          <p class="title">Adaptive Trajectory Prediction Using the Bishop Frame</p>
+          <p>T. Meink, <strong>S. Verma</strong>, D. S. Bernstein, F. Lagor. <i>AIAA SciTech Forum, 2027 (accepted).</i></p>
+        </div>
+      </div>
+    </article>
+    <article class="entry" id="extremum">
+      <div class="head">
+        <h3>Find a system's best operating point despite sensor noise</h3>
+      </div>
+      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><path class="faint" d="M10 46 H150"/><path class="ink" d="M10.0 108.0 L12.0 104.9 L14.0 101.5 L16.0 100.0 L18.0 90.7 L20.0 85.2 L22.0 78.3 L24.0 70.1 L26.0 63.9 L28.0 60.3 L30.0 58.7 L32.0 53.2 L34.0 57.4 L36.0 54.3 L38.0 33.0 L40.0 46.3 L42.0 46.0 L44.0 43.1 L46.0 48.2 L48.0 52.1 L50.0 54.0 L52.0 48.7 L54.0 52.2 L56.0 42.0 L58.0 56.3 L60.0 47.3 L62.0 48.0 L64.0 50.3 L66.0 53.8 L68.0 53.0 L70.0 58.0 L72.0 30.3 L74.0 33.8 L76.0 36.3 L78.0 36.2 L80.0 51.3 L82.0 44.3 L84.0 45.4 L86.0 31.2 L88.0 37.5 L90.0 27.9 L92.0 20.4 L94.0 44.9 L96.0 52.1 L98.0 52.4 L100.0 54.0 L102.0 42.8 L104.0 36.6 L106.0 43.1 L108.0 28.4 L110.0 35.2 L112.0 25.0 L114.0 31.2 L116.0 26.6 L118.0 45.4 L120.0 55.0 L122.0 50.7 L124.0 36.5 L126.0 33.5 L128.0 36.8 L130.0 32.1 L132.0 38.3 L134.0 49.0 L136.0 49.4 L138.0 46.9 L140.0 54.3 L142.0 52.0 L144.0 59.0 L146.0 55.6 L148.0 68.1 L150.0 63.4"/><path class="hot" d="M10.0 108.0 L12.0 100.4 L14.0 91.2 L16.0 84.7 L18.0 81.0 L20.0 76.0 L22.0 68.1 L24.0 63.7 L26.0 65.9 L28.0 58.7 L30.0 60.8 L32.0 60.9 L34.0 60.7 L36.0 61.7 L38.0 57.4 L40.0 55.4 L42.0 61.4 L44.0 57.6 L46.0 54.2 L48.0 47.2 L50.0 45.4 L52.0 48.8 L54.0 53.8 L56.0 55.4 L58.0 56.6 L60.0 57.4 L62.0 57.0 L64.0 59.5 L66.0 56.7 L68.0 59.5 L70.0 57.0 L72.0 48.3 L74.0 42.6 L76.0 42.5 L78.0 41.4 L80.0 37.2 L82.0 35.7 L84.0 38.5 L86.0 41.7 L88.0 46.3 L90.0 42.7 L92.0 45.0 L94.0 49.8 L96.0 50.8 L98.0 57.6 L100.0 53.6 L102.0 52.3 L104.0 52.1 L106.0 49.4 L108.0 48.7 L110.0 49.3 L112.0 48.7 L114.0 46.2 L116.0 44.4 L118.0 44.5 L120.0 38.4 L122.0 40.7 L124.0 37.1 L126.0 37.8 L128.0 34.8 L130.0 37.4 L132.0 37.5 L134.0 38.0 L136.0 36.5 L138.0 38.8 L140.0 47.0 L142.0 39.3 L144.0 42.8 L146.0 44.5 L148.0 43.2 L150.0 38.5"/><text x="150" y="114" text-anchor="end">best setting, dashed</text></svg>
+      <div class="about">
+        <p>Extremum seeking finds a system's best operating point without a model, but sensor noise throws it off. This version replaces its usual high-pass filter with an adaptive differentiator. In 100 simulated braking runs with noise, <strong>all 100</strong> stopped within 50 seconds, against 64 with the standard version.</p>
+        <div class="cite">
+          <p class="title"><a href="https://arxiv.org/abs/2501.04275">Sensor-Noise Mitigation in Extremum Seeking Control Using Adaptive Numerical Differentiation</a></p>
+          <p><strong>S. Verma</strong>, J. A. Paredes Salazar, J. M. Portella Delgado, A. Goel, D. S. Bernstein. <i>American Control Conference (ACC), 2026.</i> <a href="https://arxiv.org/abs/2501.04275">arXiv</a> <a href="https://dsbaero.engin.umich.edu/wp-content/uploads/sites/441/2026/07/ShashankESCACC2026.pdf">PDF</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="entry" id="frenet">
+      <div class="head">
+        <h3>Predict where a turning target will be a second from now</h3>
+      </div>
+      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><path class="ink" d="M12 98 C34 104 58 96 66 76 S78 38 98 40"/><path class="hot dash" d="M98 40 A40 40 0 0 1 133 74"/><path class="hot" d="M98 40 L124 43 M119 38.5 L124 43 L118 46.5 M98 40 L95 66 M90.5 61 L95 66 L100 62"/><circle class="hotdot" cx="98" cy="40" r="4"/><text x="128" y="90">next</text></svg>
+      <div class="about">
+        <p>Works out from position measurements alone how a target's path bends and twists, then extends that curve. In simulation, one-second predictions were <strong>3 to 5 m off</strong> along each axis, against 32 to 35 m when assuming constant acceleration (arXiv version).</p>
+        <div class="cite">
+          <p class="title"><a href="https://arc.aiaa.org/doi/10.2514/6.2026-0334">Frenet-Serret-Based Trajectory Prediction</a></p>
+          <p><strong>S. Verma</strong>, D. S. Bernstein. <i>AIAA SciTech Forum, 2026.</i> <a href="https://arc.aiaa.org/doi/10.2514/6.2026-0334">AIAA</a> <a href="https://arxiv.org/abs/2501.04273">arXiv</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="entry" id="snr">
+      <div class="head">
+        <h3>Judge how hard a signal will be to differentiate</h3>
+      </div>
+      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><path class="faint" d="M14 98 H148"/><path class="ink" d="M14 44 H148"/><path class="hot" d="M14 94 L148 18"/><text x="14" y="37">usual ratio</text><text x="148" y="72" text-anchor="end">error</text><text x="148" y="113" text-anchor="end">faster noise</text></svg>
+      <div class="about">
+        <p>The usual signal-to-noise ratio misleads when you need a derivative, because fast noise does more damage than slow noise of the same size. This paper derives a ratio that tracks the error. Materials scientists at the University of Arizona <a href="https://arxiv.org/abs/2612.34114">cite it</a> as a reason to suppress fine ripples in electron-microscope data.</p>
+        <div class="cite">
+          <p class="title"><a href="https://ieeexplore.ieee.org/document/11107923">What is a Relevant Signal-to-Noise Ratio for Numerical Differentiation?</a></p>
+          <p><strong>S. Verma</strong>, M. Almuhaihi, D. S. Bernstein. <i>American Control Conference (ACC), 2025.</i> <a href="https://ieeexplore.ieee.org/document/11107923">IEEE</a> <a href="https://arxiv.org/abs/2501.14906">arXiv</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="entry" id="invariant">
+      <div class="head">
+        <p class="start">Start here</p>
+        <h3>Track a target that keeps changing how it turns</h3>
+      </div>
+      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><g class="dots"><circle cx="14.4" cy="43.6" r="1.7"/><circle cx="17.4" cy="41.4" r="1.7"/><circle cx="27.6" cy="36.1" r="1.7"/><circle cx="44.0" cy="38.9" r="1.7"/><circle cx="42.9" cy="43.6" r="1.7"/><circle cx="54.5" cy="43.7" r="1.7"/><circle cx="58.2" cy="44.1" r="1.7"/><circle cx="59.8" cy="51.2" r="1.7"/><circle cx="62.1" cy="50.5" r="1.7"/><circle cx="68.0" cy="57.8" r="1.7"/><circle cx="81.5" cy="57.8" r="1.7"/><circle cx="89.7" cy="51.9" r="1.7"/><circle cx="95.7" cy="55.2" r="1.7"/><circle cx="104.8" cy="45.9" r="1.7"/><circle cx="104.7" cy="35.2" r="1.7"/><circle cx="110.2" cy="30.1" r="1.7"/><circle cx="113.4" cy="41.6" r="1.7"/><circle cx="117.5" cy="40.4" r="1.7"/><circle cx="135.1" cy="38.1" r="1.7"/><circle cx="141.5" cy="46.1" r="1.7"/><circle cx="148.2" cy="49.0" r="1.7"/><circle cx="143.3" cy="54.5" r="1.7"/></g><path class="ink dash" d="M14.0 38.4 L16.6 37.8 L19.3 37.4 L22.0 37.1 L24.7 37.0 L27.4 37.1 L30.1 37.3 L32.7 37.6 L35.4 38.1 L38.0 38.8 L40.6 39.6 L43.1 40.5 L45.6 41.6 L48.0 42.8 L50.3 44.2 L52.6 45.7 L54.7 47.3 L56.8 49.0 L58.8 50.9 L60.8 52.7 L63.0 54.2 L65.3 55.6 L67.7 56.8 L70.2 57.8 L72.8 58.5 L75.5 58.9 L78.2 59.2 L80.9 59.2 L83.5 58.9 L86.2 58.5 L88.8 57.7 L91.3 56.8 L93.7 55.6 L96.1 54.2 L98.2 52.6 L100.3 50.9 L102.1 48.9 L103.8 46.8 L105.4 44.7 L107.3 42.7 L109.4 41.0 L111.7 39.6 L114.1 38.4 L116.7 37.6 L119.3 37.0 L122.0 36.7 L124.7 36.8 L127.4 37.2 L130.0 37.8 L132.5 38.8 L134.9 40.1 L137.1 41.6 L139.1 43.4 L140.9 45.4 L142.5 47.6 L143.8 49.9 L144.8 52.4 L145.5 55.0 L145.9 57.7 L146.0 60.4"/><path class="hot" d="M13.6 37.5 L15.4 38.8 L19.7 37.4 L22.1 37.0 L23.3 37.0 L25.8 35.1 L29.1 36.3 L33.4 36.1 L35.0 37.9 L37.2 39.7 L40.0 40.8 L42.8 41.2 L43.7 41.1 L46.4 43.4 L50.7 43.7 L52.2 44.7 L52.8 45.9 L54.3 49.1 L55.3 49.7 L57.9 52.9 L61.7 53.6 L65.8 54.8 L68.7 55.9 L69.2 56.7 L72.6 58.4 L75.9 60.7 L78.4 59.9 L81.5 60.6 L83.6 59.9 L86.1 58.8 L88.6 60.8 L92.2 59.7 L94.8 56.7 L97.7 54.8 L100.0 53.6 L102.0 50.8 L102.5 48.0 L104.4 46.3 L107.2 43.8 L108.1 42.2 L108.4 40.3 L112.5 37.1 L113.9 38.0 L115.4 36.8 L118.6 36.2 L121.9 35.4 L125.6 36.0 L129.0 37.6 L132.0 37.6 L132.3 37.3 L134.6 38.9 L136.4 40.8 L140.0 43.9 L141.6 45.1 L143.0 48.6 L145.7 51.9 L146.9 54.9 L147.7 56.5 L145.8 59.3 L146.1 60.8 L146.6 63.0"/><circle class="faint" cx="122.8" cy="60.2" r="23.1"/><circle class="hotdot" cx="146.6" cy="63.0" r="4"/></svg>
+      <div class="about">
+        <p>Earlier filters of this kind assume that a target's speed, and the bend and twist of its path, stay constant. This one estimates all three as the target moves. On a simulated 3D figure-eight, its position error was <strong>less than half</strong> the earlier filter's. The <a href="#demo">demo on this page</a> shows a 2D version.</p>
+        <div class="cite">
+          <p class="title"><a href="https://ieeexplore.ieee.org/document/11107563">Target Tracking Using the Invariant Extended Kalman Filter with Numerical Differentiation for Estimating Curvature and Torsion</a></p>
+          <p><strong>S. Verma</strong>, D. S. Bernstein. <i>American Control Conference (ACC), 2025.</i> <a href="https://ieeexplore.ieee.org/document/11107563">IEEE</a> <a href="https://arxiv.org/abs/2501.04262">arXiv</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="entry" id="fault">
+      <div class="head">
+        <p class="start">Start here</p>
+        <h3>Find the one failed sensor without a model of the vehicle</h3>
+      </div>
+      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><path class="hot" d="M10.0 54.0 L12.9 52.2 L15.8 50.5 L18.8 48.8 L21.7 47.1 L24.6 45.5 L27.5 44.1 L30.4 42.7 L33.3 41.4 L36.2 40.3 L39.2 39.3 L42.1 38.5 L45.0 37.9 L47.9 37.4 L50.8 37.1 L53.8 37.0 L56.7 37.1 L59.6 37.3 L62.5 37.8 L65.4 38.4 L68.3 39.2 L71.2 40.1 L74.2 41.2 L77.1 42.5 L80.0 43.8 L82.9 45.3 L85.8 46.9 L88.8 48.5 L91.7 50.2 L94.6 52.0 L97.5 53.7 L100.4 55.5 L103.3 57.2 L106.2 59.0 L109.2 60.6 L112.1 62.2 L115.0 63.7 L117.9 65.1 L120.8 66.4 L123.8 67.5 L126.7 68.5 L129.6 69.4 L132.5 70.0 L135.4 70.5 L138.3 70.9 L141.2 71.0 L144.2 70.9 L147.1 70.7 L150.0 70.3"/><path class="ink" d="M10.0 54.0 L12.9 52.7 L15.8 50.0 L18.8 49.1 L21.7 48.0 L24.6 46.0 L27.5 45.6 L30.4 41.8 L33.3 41.5 L36.2 39.6 L39.2 38.5 L42.1 38.3 L45.0 38.1 L47.9 37.8 L50.8 37.6 L53.8 39.2 L56.7 37.9 L59.6 35.7 L62.5 38.0 L65.4 37.8 L68.3 38.7 L71.2 41.4 L74.2 41.0 L77.1 40.5 L80.0 44.1 L82.9 43.6 L85.8 39.9 L88.8 37.5 L91.7 35.1 L94.6 33.1 L97.5 30.0 L100.4 28.6 L103.3 32.1 L106.2 31.2 L109.2 32.8 L112.1 35.0 L115.0 37.8 L117.9 37.4 L120.8 40.8 L123.8 39.2 L126.7 40.5 L129.6 42.3 L132.5 42.2 L135.4 42.9 L138.3 44.3 L141.2 44.7 L144.2 44.1 L147.1 43.4 L150.0 44.6"/><path class="faint" d="M82 10 V108"/><text x="77" y="18" text-anchor="end">fault</text><circle class="ring" cx="95.0" cy="101" r="3.4"/><circle class="hotdot" cx="105.5" cy="101" r="3.4"/><circle class="ring" cx="116.0" cy="101" r="3.4"/><circle class="ring" cx="126.5" cy="101" r="3.4"/><circle class="hotdot" cx="137.0" cy="101" r="3.4"/><circle class="ring" cx="147.5" cy="101" r="3.4"/><text x="77" y="105" text-anchor="end">checks</text></svg>
+      <div class="about">
+        <p>Checks whether a vehicle's sensors all describe the same motion. The pattern of failed checks points to the faulty sensor, with no duplicate sensors and no model of the vehicle's dynamics. Tested in simulation and on <strong>data from a ground rover and a quadrotor</strong>.</p>
+        <div class="cite">
+          <p class="title"><a href="https://doi.org/10.1016/j.conengprac.2025.106304">Real-Time Kinematics-Based Sensor-Fault Detection for Autonomous Vehicles Using Single and Double Transport with Adaptive Numerical Differentiation</a></p>
+          <p><strong>S. Verma</strong>, D. S. Bernstein. <i>Control Engineering Practice, vol. 159, 2025.</i> <a href="https://doi.org/10.1016/j.conengprac.2025.106304">Journal</a> <a href="https://arxiv.org/abs/2309.05158">arXiv</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="entry" id="dissertation">
+      <div class="head">
+        <h3>See the whole method and its uses in one place</h3>
+      </div>
+      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><path class="ink" d="M8.0 63.4 L10.6 82.8 L13.2 69.9 L15.8 70.0 L18.4 65.8 L21.0 63.5 L23.6 66.2 L26.2 60.0 L28.8 53.7 L31.4 52.2 L34.0 49.9 L36.6 63.1 L39.2 66.0 L41.8 75.9 L44.4 65.6 L47.0 63.5 L49.6 67.0 L52.2 60.9 L54.8 43.8 L57.4 70.6 L60.0 60.0"/><path class="hot" d="M66 60 C98 60 98 18 146 18"/><circle class="hotdot" cx="148" cy="18" r="3"/><path class="hot" d="M66 60 C98 60 98 46 146 46"/><circle class="hotdot" cx="148" cy="46" r="3"/><path class="hot" d="M66 60 C98 60 98 74 146 74"/><circle class="hotdot" cx="148" cy="74" r="3"/><path class="hot" d="M66 60 C98 60 98 102 146 102"/><circle class="hotdot" cx="148" cy="102" r="3"/><circle class="hotdot" cx="65" cy="60" r="6"/></svg>
+      <div class="about">
+        <p>My dissertation develops the differentiation method behind most of these papers, and applies it to control, target tracking, trajectory prediction, and sensor-fault detection.</p>
+        <div class="cite">
+          <p class="title"><a href="https://deepblue.lib.umich.edu/items/0d34490b-dcb1-45a2-9e72-d0662d828da5">Adaptive Real-Time Numerical Differentiation: Theory and Application to Autonomous Systems</a></p>
+          <p><strong>S. Verma</strong>. <i>PhD dissertation, University of Michigan, 2025.</i> <a href="https://deepblue.lib.umich.edu/items/0d34490b-dcb1-45a2-9e72-d0662d828da5">Deep Blue</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="entry" id="prediction">
+      <div class="head">
+        <h3>Tell a maneuvering target from a ballistic one</h3>
+      </div>
+      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><g class="dots"><circle cx="12.0" cy="100.0" r="1.7"/><circle cx="18.0" cy="95.7" r="1.7"/><circle cx="24.0" cy="82.5" r="1.7"/><circle cx="30.0" cy="71.9" r="1.7"/><circle cx="36.0" cy="69.7" r="1.7"/><circle cx="42.0" cy="58.0" r="1.7"/><circle cx="48.0" cy="49.9" r="1.7"/><circle cx="54.0" cy="53.7" r="1.7"/><circle cx="60.0" cy="38.9" r="1.7"/><circle cx="66.0" cy="32.1" r="1.7"/><circle cx="72.0" cy="29.3" r="1.7"/></g><path class="ink" d="M12.0 106.5 L15.0 100.4 L18.0 94.6 L21.0 89.1 L24.0 83.8 L27.0 78.8 L30.0 74.0 L33.0 69.5 L36.0 65.3 L39.0 61.4 L42.0 57.7 L45.0 54.3 L48.0 51.1 L51.0 48.2 L54.0 45.6 L57.0 43.2 L60.0 41.2 L63.0 39.3 L66.0 37.8 L69.0 36.5 L72.0 35.5 L75.0 34.7"/><path class="hot dash" d="M75.0 34.7 L78.0 34.2 L81.0 34.0 L84.0 34.1 L87.0 34.4 L90.0 34.9 L93.0 35.8 L96.0 36.9 L99.0 38.3 L102.0 39.9 L105.0 41.8 L108.0 44.0 L111.0 46.4 L114.0 49.2 L117.0 52.1 L120.0 55.4 L123.0 58.9 L126.0 62.7 L129.0 66.7 L132.0 71.0 L135.0 75.6 L138.0 80.4 L141.0 85.5 L144.0 90.9 L147.0 96.5"/><path class="hot dash" d="M75 34.7 C100 31 118 34 146 12"/><circle class="hotdot" cx="75" cy="34.7" r="4"/><text x="72" y="25" text-anchor="end">now</text></svg>
+      <div class="about">
+        <p>Estimates a target's velocity and acceleration from noisy position data, then projects them forward. The predicted motion helps show whether the target is maneuvering or simply falling. Tested in simulation.</p>
+        <div class="cite">
+          <p class="title"><a href="https://arc.aiaa.org/doi/10.2514/6.2025-0348">Prediction-Based Target Tracking Using Adaptive Input and State Estimation for Real-Time Numerical Differentiation</a></p>
+          <p><strong>S. Verma</strong>, D. S. Bernstein. <i>AIAA SciTech Forum, 2025.</i> <a href="https://arc.aiaa.org/doi/10.2514/6.2025-0348">AIAA</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="entry" id="differentiation">
+      <div class="head">
+        <p class="start">Start here</p>
+        <h3>Get speed and acceleration from noisy position data</h3>
+      </div>
+      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><path class="ink" d="M10.0 32.1 L12.9 31.0 L15.8 26.2 L18.8 26.4 L21.7 26.1 L24.6 22.9 L27.5 24.7 L30.4 16.8 L33.3 18.7 L36.2 16.1 L39.2 15.8 L42.1 17.9 L45.0 19.7 L47.9 21.3 L50.8 22.9 L53.8 29.4 L56.7 27.4 L59.6 22.6 L62.5 29.8 L65.4 29.8 L68.3 32.4 L71.2 39.7 L74.2 37.6 L77.1 34.7 L80.0 42.8 L82.9 42.6 L85.8 41.3 L88.8 42.8 L91.7 44.1 L94.6 45.9 L97.5 44.5 L100.4 45.3 L103.3 49.3 L106.2 40.6 L109.2 39.0 L112.1 38.7 L115.0 40.4 L117.9 33.2 L120.8 36.9 L123.8 27.0 L126.7 25.5 L129.6 26.1 L132.5 21.8 L135.4 20.7 L138.3 22.2 L141.2 21.7 L144.2 19.1 L147.1 17.4 L150.0 21.8"/><path class="faint" d="M10 60 H150"/><path class="hot" d="M10.0 72.0 L12.9 72.2 L15.8 72.8 L18.8 73.9 L21.7 75.3 L24.6 77.1 L27.5 79.1 L30.4 81.4 L33.3 83.9 L36.2 86.4 L39.2 89.0 L42.1 91.6 L45.0 94.1 L47.9 96.4 L50.8 98.5 L53.8 100.4 L56.7 101.9 L59.6 103.0 L62.5 103.7 L65.4 104.0 L68.3 103.9 L71.2 103.3 L74.2 102.3 L77.1 101.0 L80.0 99.3 L82.9 97.3 L85.8 95.1 L88.8 92.6 L91.7 90.1 L94.6 87.5 L97.5 84.9 L100.4 82.4 L103.3 80.0 L106.2 77.8 L109.2 76.0 L112.1 74.4 L115.0 73.2 L117.9 72.4 L120.8 72.0 L123.8 72.1 L126.7 72.5 L129.6 73.4 L132.5 74.7 L135.4 76.3 L138.3 78.3 L141.2 80.5 L144.2 82.9 L147.1 85.4 L150.0 88.0"/><text x="150" y="14" text-anchor="end">position</text><text x="150" y="116" text-anchor="end">speed</text></svg>
+      <div class="about">
+        <p>Differentiating noisy data amplifies the noise. This method treats the derivative as an unknown input to a Kalman filter, and adapts to noise statistics it is not told in advance. In simulation, it had <strong>about half the error</strong> of the best standard method tested. Most of the papers above build on it, and a University of Delaware team has <a href="https://arxiv.org/abs/2504.02005">used its estimator</a> on lake-test data from a small marine robot.</p>
+        <div class="cite">
+          <p class="title"><a href="https://www.tandfonline.com/doi/full/10.1080/00207179.2024.2313046">Real-Time Numerical Differentiation of Sampled Data Using Adaptive Input and State Estimation</a></p>
+          <p><strong>S. Verma</strong>, S. Sanjeevini, E. D. Sumer, D. S. Bernstein. <i>International Journal of Control, 97(12), 2024.</i> <a href="https://www.tandfonline.com/doi/full/10.1080/00207179.2024.2313046">Journal</a> <a href="https://arxiv.org/abs/2308.08074">arXiv</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="entry" id="forgetting">
+      <div class="head">
+        <h3>Keep up when the sensor noise itself changes</h3>
+      </div>
+      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><path class="faint" d="M10 44 H150 M82 12 V104"/><path class="ink" d="M10.0 102.0 L12.0 92.1 L14.0 81.0 L16.0 77.4 L18.0 81.3 L20.0 74.0 L22.0 58.6 L24.0 52.6 L26.0 53.9 L28.0 61.0 L30.0 55.6 L32.0 49.8 L34.0 47.8 L36.0 49.7 L38.0 42.4 L40.0 45.3 L42.0 48.3 L44.0 60.9 L46.0 51.4 L48.0 56.1 L50.0 40.9 L52.0 50.7 L54.0 48.6 L56.0 41.7 L58.0 43.2 L60.0 51.6 L62.0 44.5 L64.0 53.2 L66.0 60.9 L68.0 64.8 L70.0 66.3 L72.0 42.2 L74.0 46.3 L76.0 39.1 L78.0 50.2 L80.0 47.1 L82.0 45.7 L84.0 46.8 L86.0 42.5 L88.0 43.8 L90.0 40.7 L92.0 52.1 L94.0 45.2 L96.0 44.6 L98.0 36.3 L100.0 34.2 L102.0 36.3 L104.0 44.5 L106.0 47.7 L108.0 46.7 L110.0 42.2 L112.0 51.6 L114.0 42.4 L116.0 39.5 L118.0 44.4 L120.0 39.7 L122.0 43.5 L124.0 48.2 L126.0 45.4 L128.0 46.4 L130.0 45.1 L132.0 41.4 L134.0 28.6 L136.0 32.3 L138.0 39.3 L140.0 34.7 L142.0 37.7 L144.0 42.4 L146.0 49.4 L148.0 40.0 L150.0 40.0"/><path class="hot" d="M10.0 102.0 L12.0 92.9 L14.0 84.7 L16.0 76.8 L18.0 70.8 L20.0 65.9 L22.0 62.8 L24.0 61.2 L26.0 61.2 L28.0 58.3 L30.0 58.5 L32.0 56.3 L34.0 53.7 L36.0 50.9 L38.0 46.9 L40.0 42.7 L42.0 44.5 L44.0 45.1 L46.0 46.7 L48.0 47.4 L50.0 43.0 L52.0 42.2 L54.0 40.4 L56.0 45.7 L58.0 45.2 L60.0 45.6 L62.0 42.7 L64.0 40.0 L66.0 40.6 L68.0 42.3 L70.0 44.9 L72.0 40.4 L74.0 43.4 L76.0 41.5 L78.0 41.5 L80.0 42.0 L82.0 43.3 L84.0 44.3 L86.0 45.3 L88.0 45.2 L90.0 44.2 L92.0 44.7 L94.0 44.9 L96.0 45.6 L98.0 45.3 L100.0 43.0 L102.0 42.7 L104.0 43.0 L106.0 44.6 L108.0 44.3 L110.0 45.3 L112.0 45.2 L114.0 43.4 L116.0 43.8 L118.0 44.7 L120.0 45.0 L122.0 42.9 L124.0 44.0 L126.0 43.5 L128.0 41.4 L130.0 42.1 L132.0 40.8 L134.0 41.0 L136.0 44.1 L138.0 47.0 L140.0 47.0 L142.0 46.2 L144.0 47.5 L146.0 46.4 L148.0 44.3 L150.0 41.4"/><text x="88" y="104">noise changes</text></svg>
+      <div class="about">
+        <p>A camera's measurements get less accurate in fog. This version of the method forgets old data faster when its recent errors look unusual, so it readjusts more quickly. In a simulated control loop whose noise changes midway, control error was <strong>23% lower</strong> than with the best conventional filter tested, and 47% lower than with no filter.</p>
+        <div class="cite">
+          <p class="title"><a href="https://ieeexplore.ieee.org/document/10644327">Adaptive Real-Time Numerical Differentiation with Variable-Rate Forgetting and Exponential Resetting</a></p>
+          <p><strong>S. Verma</strong>, B. Lai, D. S. Bernstein. <i>American Control Conference (ACC), 2024.</i> <a href="https://ieeexplore.ieee.org/document/10644327">IEEE</a> <a href="https://arxiv.org/abs/2309.16159">arXiv</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="entry" id="retrospective">
+      <div class="head">
+        <h3>Leave one less setting to tune by hand</h3>
+      </div>
+      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><path class="ink" d="M14.0 29.7 L17.0 30.6 L20.0 31.7 L23.0 33.0 L26.0 34.5 L29.0 36.3 L32.0 38.3 L35.0 40.5 L38.0 43.0 L41.0 45.8 L44.0 48.8 L47.0 52.0 L50.0 55.4 L53.0 58.9 L56.0 62.5 L59.0 66.2 L62.0 69.7 L65.0 73.2 L68.0 76.4 L71.0 79.4 L74.0 82.0 L77.0 84.2 L80.0 86.0 L83.0 87.2 L86.0 87.9 L89.0 88.0 L92.0 87.6 L95.0 86.7 L98.0 85.3 L101.0 83.5 L104.0 81.4 L107.0 78.9 L110.0 76.2 L113.0 73.3 L116.0 70.2 L119.0 67.1 L122.0 64.0 L125.0 61.0 L128.0 58.0 L131.0 55.2 L134.0 52.6 L137.0 50.1 L140.0 47.9 L143.0 45.9 L146.0 44.1"/><path class="hot dash" d="M14 87 H148"/><circle class="hotdot" cx="88" cy="87" r="4"/><text x="148" y="112" text-anchor="end">hand-picked setting</text></svg>
+      <div class="about">
+        <p>To avoid a collision, a car needs to know how fast the vehicles around it are moving. This estimator works that out from position data, and adjusts one of its own noise settings as it goes. In simulation, it did <strong>about as well as the best fixed setting</strong> found by searching.</p>
+        <div class="cite">
+          <p class="title"><a href="https://arxiv.org/abs/2407.19025">Adaptive Target Tracking Using Retrospective Cost Input Estimation</a></p>
+          <p><strong>S. Verma</strong>, S. Sanjeevini, E. D. Sumer, D. S. Bernstein. <i>Preprint, 2024.</i> <a href="https://arxiv.org/abs/2407.19025">arXiv</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="entry" id="accuracy">
+      <div class="head">
+        <h3>Pick the right differentiator for the job</h3>
+      </div>
+      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><path class="faint" d="M14 96 H148"/><rect class="inkbar" x="26" y="77.4" width="19" height="18.6"/><rect class="hotbar" x="47" y="69.3" width="19" height="26.7"/><rect class="inkbar" x="95" y="21.4" width="19" height="74.6"/><rect class="hotbar" x="116" y="66.0" width="19" height="30.0"/><text x="46" y="112" text-anchor="middle">1st</text><text x="115" y="112" text-anchor="middle">2nd derivative</text></svg>
+      <div class="about">
+        <p>Compares two ways to differentiate noisy data as it arrives. In simulation, a high-gain observer was more accurate for the first derivative, and <strong>adaptive input estimation for the second</strong>. The later papers grew from this one.</p>
+        <div class="cite">
+          <p class="title"><a href="https://ieeexplore.ieee.org/document/9867160">On the Accuracy of Numerical Differentiation Using High-Gain Observers and Adaptive Input Estimation</a></p>
+          <p><strong>S. Verma</strong>, S. Sanjeevini, E. D. Sumer, A. Girard, D. S. Bernstein. <i>American Control Conference (ACC), 2022.</i> <a href="https://ieeexplore.ieee.org/document/9867160">IEEE</a></p>
+        </div>
+      </div>
+    </article>
   </section>
 
   <section id="news">
@@ -100,124 +376,11 @@
     </dl>
   </section>
 
-  <section id="papers">
-    <h2>Papers</h2>
-
-    <!-- Newest first. To add one, copy an <article>; use class="entry plain" when it has no picture. -->
-    <article class="entry plain">
-      <div>
-        <h3>Adaptive Trajectory Prediction Using the Bishop Frame</h3>
-        <p class="authors">T. Meink, <strong>S. Verma</strong>, D. S. Bernstein, F. Lagor</p>
-        <p class="venue">AIAA SciTech Forum, 2027 (accepted)</p>
-      </div>
-    </article>
-    <article class="entry">
-      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><path class="ink" d="M10 104 C48 100 62 26 100 26 S140 78 152 92"/>
-        <path class="faint" d="M100 26 V108"/>
-        <path class="hot" d="M24 101 L33 91 L30 100 L46 78 L43 90 L60 57 L56 71 L74 38 L70 51 L87 27 L84 36 L99 24"/>
-        <circle class="hotdot" cx="100" cy="26" r="4"/>
-        <path class="faint" d="M10 110 H152"/></svg>
-      <div>
-        <h3><a href="https://arxiv.org/abs/2501.04275">Sensor-Noise Mitigation in Extremum Seeking Control Using Adaptive Numerical Differentiation</a></h3>
-        <p class="authors"><strong>S. Verma</strong>, J. A. Paredes Salazar, J. M. Portella Delgado, A. Goel, D. S. Bernstein</p>
-        <p class="venue">American Control Conference (ACC), 2026</p>
-        <p>Extremum seeking finds a system's best operating point without a model, but sensor noise throws it off. Replacing its usual high-pass filter with an adaptive differentiator makes it less sensitive to that noise.</p>
-        <p class="links"><a href="https://arxiv.org/abs/2501.04275">arXiv</a> <a href="https://dsbaero.engin.umich.edu/wp-content/uploads/sites/441/2026/07/ShashankESCACC2026.pdf">PDF</a></p>
-      </div>
-    </article>
-    <article class="entry">
-      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><path class="ink" d="M12 98 C34 104 58 96 66 76 S78 38 98 40"/><path class="hot dash" d="M98 40 C118 42 126 62 148 58"/><path class="hot" d="M98 40 L124 43 M119 38.5 L124 43 L118 46.5 M98 40 L95 66 M90.5 61 L95 66 L100 62"/><circle class="hotdot" cx="98" cy="40" r="4"/></svg>
-      <div>
-        <h3><a href="https://arc.aiaa.org/doi/10.2514/6.2026-0334">Frenet-Serret-Based Trajectory Prediction</a></h3>
-        <p class="authors"><strong>S. Verma</strong>, D. S. Bernstein</p>
-        <p class="venue">AIAA SciTech Forum, 2026</p>
-        <p>Predicts where a maneuvering target will go from real-time measurements of its position, by modeling its path as a 3D curve.</p>
-        <p class="links"><a href="https://arc.aiaa.org/doi/10.2514/6.2026-0334">AIAA</a> <a href="https://arxiv.org/abs/2501.04273">arXiv</a></p>
-      </div>
-    </article>
-    <article class="entry plain">
-      <div>
-        <h3><a href="https://ieeexplore.ieee.org/document/11107923">What is a Relevant Signal-to-Noise Ratio for Numerical Differentiation?</a></h3>
-        <p class="authors"><strong>S. Verma</strong>, M. Almuhaihi, D. S. Bernstein</p>
-        <p class="venue">American Control Conference (ACC), 2025</p>
-        <p class="links"><a href="https://ieeexplore.ieee.org/document/11107923">IEEE</a> <a href="https://arxiv.org/abs/2501.14906">arXiv</a></p>
-      </div>
-    </article>
-    <article class="entry plain">
-      <div>
-        <h3><a href="https://ieeexplore.ieee.org/document/11107563">Target Tracking Using the Invariant Extended Kalman Filter with Numerical Differentiation for Estimating Curvature and Torsion</a></h3>
-        <p class="authors"><strong>S. Verma</strong>, D. S. Bernstein</p>
-        <p class="venue">American Control Conference (ACC), 2025</p>
-        <p class="links"><a href="https://ieeexplore.ieee.org/document/11107563">IEEE</a> <a href="https://arxiv.org/abs/2501.04262">arXiv</a></p>
-      </div>
-    </article>
-    <article class="entry">
-      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><path class="hot" d="M10.0 66.0 L12.9 63.9 L15.8 61.9 L18.8 59.9 L21.7 57.9 L24.6 56.0 L27.5 54.3 L30.4 52.7 L33.3 51.2 L36.2 49.9 L39.2 48.7 L42.1 47.8 L45.0 47.0 L47.9 46.5 L50.8 46.1 L53.8 46.0 L56.7 46.1 L59.6 46.4 L62.5 46.9 L65.4 47.6 L68.3 48.6 L71.2 49.7 L74.2 51.0 L77.1 52.4 L80.0 54.0 L82.9 55.8 L85.8 57.6 L88.8 59.5 L91.7 61.5 L94.6 63.6 L97.5 65.7 L100.4 67.7 L103.3 69.8 L106.2 71.8 L109.2 73.8 L112.1 75.7 L115.0 77.4 L117.9 79.1 L120.8 80.6 L123.8 81.9 L126.7 83.1 L129.6 84.1 L132.5 84.9 L135.4 85.5 L138.3 85.8 L141.2 86.0 L144.2 85.9 L147.1 85.7 L150.0 85.2"/><path class="ink" d="M10.0 66.4 L12.9 63.7 L15.8 63.2 L18.8 58.9 L21.7 58.1 L24.6 56.8 L27.5 54.3 L30.4 52.0 L33.3 51.6 L36.2 49.3 L39.2 48.1 L42.1 46.7 L45.0 48.5 L47.9 45.9 L50.8 47.4 L53.8 46.4 L56.7 45.8 L59.6 47.1 L62.5 47.2 L65.4 47.8 L68.3 47.1 L71.2 49.8 L74.2 52.0 L77.1 53.0 L80.0 55.1 L82.9 57.4 L85.8 58.1 L88.8 60.5 L91.7 54.0 L94.6 52.8 L97.5 47.7 L100.4 48.8 L103.3 45.4 L106.2 44.5 L109.2 43.4 L112.1 43.4 L115.0 48.8 L117.9 47.6 L120.8 49.2 L123.8 51.7 L126.7 53.8 L129.6 53.5 L132.5 55.1 L135.4 53.4 L138.3 57.7 L141.2 55.9 L144.2 56.1 L147.1 56.3 L150.0 55.4"/><path class="faint" d="M88 12 V108"/></svg>
-      <div>
-        <h3><a href="https://doi.org/10.1016/j.conengprac.2025.106304">Real-Time Kinematics-Based Sensor-Fault Detection for Autonomous Vehicles Using Single and Double Transport with Adaptive Numerical Differentiation</a></h3>
-        <p class="authors"><strong>S. Verma</strong>, D. S. Bernstein</p>
-        <p class="venue">Control Engineering Practice, vol. 159, 2025</p>
-        <p>Finds faulty sensors by checking whether their readings are kinematically consistent with each other, with no model of the vehicle's dynamics. Tested in simulation and on a ground rover and a quadrotor.</p>
-        <p class="links"><a href="https://doi.org/10.1016/j.conengprac.2025.106304">Journal</a> <a href="https://arxiv.org/abs/2309.05158">arXiv</a></p>
-      </div>
-    </article>
-    <article class="entry plain">
-      <div>
-        <h3><a href="https://deepblue.lib.umich.edu/items/0d34490b-dcb1-45a2-9e72-d0662d828da5">Adaptive Real-Time Numerical Differentiation: Theory and Application to Autonomous Systems</a></h3>
-        <p class="authors"><strong>S. Verma</strong></p>
-        <p class="venue">PhD dissertation, University of Michigan, 2025</p>
-        <p class="links"><a href="https://deepblue.lib.umich.edu/items/0d34490b-dcb1-45a2-9e72-d0662d828da5">Deep Blue</a></p>
-      </div>
-    </article>
-    <article class="entry plain">
-      <div>
-        <h3><a href="https://arc.aiaa.org/doi/10.2514/6.2025-0348">Prediction-Based Target Tracking Using Adaptive Input and State Estimation for Real-Time Numerical Differentiation</a></h3>
-        <p class="authors"><strong>S. Verma</strong>, D. S. Bernstein</p>
-        <p class="venue">AIAA SciTech Forum, 2025</p>
-        <p class="links"><a href="https://arc.aiaa.org/doi/10.2514/6.2025-0348">AIAA</a></p>
-      </div>
-    </article>
-    <article class="entry">
-      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true"><path class="ink" d="M10.0 34.1 L12.9 33.0 L15.8 27.8 L18.8 28.0 L21.7 27.6 L24.6 24.3 L27.5 26.2 L30.4 17.7 L33.3 19.7 L36.2 17.0 L39.2 16.7 L42.1 18.8 L45.0 20.8 L47.9 22.5 L50.8 24.2 L53.8 31.2 L56.7 29.1 L59.6 23.9 L62.5 31.7 L65.4 31.6 L68.3 34.4 L71.2 42.3 L74.2 40.0 L77.1 36.9 L80.0 45.5 L82.9 45.3 L85.8 43.9 L88.8 45.6 L91.7 47.0 L94.6 48.9 L97.5 47.4 L100.4 48.3 L103.3 52.5 L106.2 43.2 L109.2 41.5 L112.1 41.2 L115.0 43.0 L117.9 35.3 L120.8 39.3 L123.8 28.6 L126.7 27.0 L129.6 27.6 L132.5 23.1 L135.4 21.9 L138.3 23.5 L141.2 22.9 L144.2 20.1 L147.1 18.4 L150.0 23.0"/><path class="faint" d="M10 60 H150"/><path class="hot" d="M10.0 70.0 L12.9 70.2 L15.8 70.9 L18.8 72.0 L21.7 73.5 L24.6 75.4 L27.5 77.6 L30.4 80.0 L33.3 82.6 L36.2 85.3 L39.2 88.1 L42.1 90.9 L45.0 93.5 L47.9 96.0 L50.8 98.2 L53.8 100.1 L56.7 101.7 L59.6 102.9 L62.5 103.7 L65.4 104.0 L68.3 103.9 L71.2 103.3 L74.2 102.2 L77.1 100.8 L80.0 99.0 L82.9 96.9 L85.8 94.5 L88.8 91.9 L91.7 89.2 L94.6 86.4 L97.5 83.7 L100.4 81.0 L103.3 78.5 L106.2 76.2 L109.2 74.2 L112.1 72.6 L115.0 71.3 L117.9 70.4 L120.8 70.0 L123.8 70.1 L126.7 70.6 L129.6 71.5 L132.5 72.9 L135.4 74.6 L138.3 76.7 L141.2 79.0 L144.2 81.5 L147.1 84.2 L150.0 87.0"/></svg>
-      <div>
-        <h3><a href="https://www.tandfonline.com/doi/full/10.1080/00207179.2024.2313046">Real-Time Numerical Differentiation of Sampled Data Using Adaptive Input and State Estimation</a></h3>
-        <p class="authors"><strong>S. Verma</strong>, S. Sanjeevini, E. D. Sumer, D. S. Bernstein</p>
-        <p class="venue">International Journal of Control, 97(12), 2024</p>
-        <p>Differentiating noisy data amplifies the noise. This Kalman-filter-based method treats the derivative as an unknown input and adapts to noise statistics it is not told in advance.</p>
-        <p class="links"><a href="https://www.tandfonline.com/doi/full/10.1080/00207179.2024.2313046">Journal</a> <a href="https://arxiv.org/abs/2308.08074">arXiv</a></p>
-      </div>
-    </article>
-    <article class="entry plain">
-      <div>
-        <h3><a href="https://ieeexplore.ieee.org/document/10644327">Adaptive Real-Time Numerical Differentiation with Variable-Rate Forgetting and Exponential Resetting</a></h3>
-        <p class="authors"><strong>S. Verma</strong>, B. Lai, D. S. Bernstein</p>
-        <p class="venue">American Control Conference (ACC), 2024</p>
-        <p class="links"><a href="https://ieeexplore.ieee.org/document/10644327">IEEE</a> <a href="https://arxiv.org/abs/2309.16159">arXiv</a></p>
-      </div>
-    </article>
-    <article class="entry plain">
-      <div>
-        <h3><a href="https://arxiv.org/abs/2407.19025">Adaptive Target Tracking Using Retrospective Cost Input Estimation</a></h3>
-        <p class="authors"><strong>S. Verma</strong>, S. Sanjeevini, E. D. Sumer, D. S. Bernstein</p>
-        <p class="venue">Preprint, 2024</p>
-        <p class="links"><a href="https://arxiv.org/abs/2407.19025">arXiv</a></p>
-      </div>
-    </article>
-    <article class="entry plain">
-      <div>
-        <h3><a href="https://ieeexplore.ieee.org/document/9867160">On the Accuracy of Numerical Differentiation Using High-Gain Observers and Adaptive Input Estimation</a></h3>
-        <p class="authors"><strong>S. Verma</strong>, S. Sanjeevini, E. D. Sumer, A. Girard, D. S. Bernstein</p>
-        <p class="venue">American Control Conference (ACC), 2022</p>
-        <p class="links"><a href="https://ieeexplore.ieee.org/document/9867160">IEEE</a></p>
-      </div>
-    </article>
-  </section>
-
   <section id="experience">
     <h2>Experience and education</h2>
     <dl class="dated">
-      <div><dt>2025 – now</dt><dd><h3>Flight Controls Engineer, Odys Aviation</h3><p>Flight control laws, system identification, and airspeed and wind estimation for vertical takeoff and landing uncrewed aircraft, from simulation to flight test.</p></dd></div>
-      <div><dt>2020 – 2025</dt><dd><h3>PhD, Aerospace Engineering, University of Michigan</h3><p>Adaptive Estimation and Control Group, advised by Dennis S. Bernstein. Also earned an M.S.E. in Robotics (2024) and taught in four graduate courses on control, dynamics, astrodynamics, and navigation and guidance.</p></dd></div>
+      <div><dt>2025 – now</dt><dd><h3>Flight Controls Engineer, Odys Aviation</h3><p>Took the flight control law from concept through simulation to flight test. Led system identification from flight-test data, designed the airspeed estimator used in hover and at low speed, and lead the development of a wind estimator.</p></dd></div>
+      <div><dt>2020 – 2025</dt><dd><h3>PhD, Aerospace Engineering, University of Michigan</h3><p>Adaptive Estimation and Control Group, advised by Dennis S. Bernstein. Research supported by the National Science Foundation and Ford Motor Company. Also earned an M.S.E. in Robotics (2024) and taught in four graduate courses, with a 4.95 out of 5 student rating.</p></dd></div>
       <div><dt>2018</dt><dd><h3>GNC Engineer Intern, Indian Space Research Organisation</h3><p>Built an extended Kalman filter for satellite state estimation.</p></dd></div>
       <div><dt>2015 – 2020</dt><dd><h3>B.Tech. and M.Tech., Aerospace Engineering, IIT Bombay</h3><p>Minor in Electrical Engineering.</p></dd></div>
     </dl>
@@ -227,8 +390,8 @@
     <h2>Earlier projects</h2>
     <dl class="dated">
       <div><dt>2019 – 2020</dt><dd><h3>Three helicopters, one payload</h3><p>Master's thesis. Derived the dynamics of a rigid payload carried by three aerobatic helicopters, and designed a geometric controller that makes the payload follow a path.</p></dd></div>
-      <div><dt>2018 – 2019</dt><dd><h3>Attitude control for Advitiy</h3><p>Designed an LQR attitude controller using magnetorquers, and implemented the control law that stops the satellite tumbling after launch, for IIT Bombay's second student satellite.</p></dd></div>
-      <div><dt>2016 – 2018</dt><dd><h3>Student satellite communications</h3><p>Led the 13-person communication subsystem team at IIT Bombay, and developed Satellite 101, an online reference for student satellite teams elsewhere.</p></dd></div>
+      <div><dt>2018 – 2019</dt><dd><h3>Attitude control for Advitiy</h3><p>Designed an LQR attitude controller using magnetorquers, and implemented the control law meant to stop the satellite tumbling after launch, for IIT Bombay's second student satellite.</p></dd></div>
+      <div><dt>2016 – 2018</dt><dd><h3>Student satellite communications</h3><p>Led the 13-person communication subsystem team at IIT Bombay, and developed Satellite 101, an online reference for student satellite teams that has been viewed more than 351,000 times.</p></dd></div>
     </dl>
   </section>
 
@@ -236,6 +399,7 @@
 
 <footer>
   <p>© 2026 Shashank Verma</p>
+  <p><a href="https://www.linkedin.com/in/shashankverma28/">Contact me on LinkedIn</a></p>
 </footer>
 
 <script src="js/estimator.js"></script>
