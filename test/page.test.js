@@ -18,6 +18,11 @@ test("the demo's headline claim matches the recorded flights", () => {
   assert.strictEqual(page.match(/<span id="claim">(.*?)<\/span>/)[1], `${Math.min(...lower)} to ${Math.max(...lower)}%`);
 });
 
+test("the demo starts on a flight that was recorded", () => {
+  const start = (list) => read("js/main.js").match(new RegExp(list + '\\.value = "(.*?)"'))[1];
+  assert.ok(flights.runs.some((r) => r.flight === start("flightSel") && r.noise === start("levelSel")));
+});
+
 test("every paper has a headline, a sketch, a reason it matters and a citation", () => {
   for (const p of papers) {
     const name = p.match(/id="(.*?)"/)[1];

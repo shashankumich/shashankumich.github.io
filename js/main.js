@@ -366,6 +366,7 @@
       tape = d;
       options(flightSel, "flight");
       options(levelSel, "noise");
+      flightSel.value = "S-turns";                                    // what visitors see first
       levelSel.value = "Medium";
       scrub.max = d.seconds;
       if (d.standIn) {
